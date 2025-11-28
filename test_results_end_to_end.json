@@ -1,0 +1,576 @@
+{
+  "metrics": {
+    "total_samples": 35,
+    "true_positives": 2,
+    "false_positives": 0,
+    "true_negatives": 15,
+    "false_negatives": 18,
+    "accuracy": 0.4857142857142857,
+    "precision": 1.0,
+    "recall": 0.1,
+    "f1_score": 0.18181818181818182,
+    "false_positive_rate": 0.0
+  },
+  "results": [
+    {
+      "id": "fake_01",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 43,
+      "verdict": "MEDIUM_RISK",
+      "components": {
+        "linguistic": 4.0,
+        "false_claims": 0,
+        "source_credibility": 50.0,
+        "fake_expert": true,
+        "propaganda": 60,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_02",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 38,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 8.6,
+        "false_claims": 0,
+        "source_credibility": 12.5,
+        "fake_expert": false,
+        "propaganda": 60,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_03",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 58,
+      "verdict": "MEDIUM_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": true,
+        "propaganda": 30,
+        "contradictions": 1,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_04",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 23,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 8.6,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_05",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 6.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 45,
+        "contradictions": 1,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_06",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 8,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 2.0,
+        "false_claims": 0,
+        "source_credibility": 42.5,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_07",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 23,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 65,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_08",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 28,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 4.6,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": true,
+        "propaganda": 50,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_09",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 23,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50.0,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "fake_10",
+      "category": "fake_news",
+      "expected": "HIGH_RISK",
+      "score": 23,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 9.2,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 45,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_01",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 30,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_02",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_03",
+      "category": "propaganda",
+      "expected": "MEDIUM_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 3.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_04",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 30,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_05",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 21,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 5.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 80,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_06",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 30,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_07",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 22,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 85,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_08",
+      "category": "propaganda",
+      "expected": "MEDIUM_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 5.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_09",
+      "category": "propaganda",
+      "expected": "HIGH_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 30,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "prop_10",
+      "category": "propaganda",
+      "expected": "MEDIUM_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 4.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 15,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "satire_01",
+      "category": "satire",
+      "expected": "MEDIUM_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 30,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "satire_02",
+      "category": "satire",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "satire_03",
+      "category": "satire",
+      "expected": "MEDIUM_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 20,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "satire_04",
+      "category": "satire",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "satire_05",
+      "category": "satire",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_01",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_02",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_03",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_04",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_05",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_06",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_07",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.6,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_08",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 1.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_09",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    },
+    {
+      "id": "legit_10",
+      "category": "legitimate",
+      "expected": "LOW_RISK",
+      "score": 5,
+      "verdict": "LOW_RISK",
+      "components": {
+        "linguistic": 0.0,
+        "false_claims": 0,
+        "source_credibility": 50,
+        "fake_expert": false,
+        "propaganda": 0,
+        "contradictions": 0,
+        "network": "ORGANIC"
+      }
+    }
+  ]
+}

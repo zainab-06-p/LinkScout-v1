@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic AI Misinformation Detector</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            width: 450px;
+            min-height: 600px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        
+        .container {
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        
+        .search-section {
+            padding: 20px;
+            background: #f5f5f5;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .search-label {
+            font-size: 13px;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .search-bar {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            margin-bottom: 12px;
+            transition: border-color 0.3s;
+        }
+        
+        .search-bar:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #45a049;
+            transform: translateY(-2px);
+        }
+        
+        .btn-warning {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #fb8c00;
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+        
+        .results-section {
+            padding: 20px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 40px;
+        }
+        
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .misinfo-percentage {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+        
+        .percentage-value {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .percentage-low { color: #4caf50; }
+        .percentage-medium { color: #ff9800; }
+        .percentage-high { color: #ff4444; }
+        
+        .section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .section-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-content {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .suspicious-item {
+            background: white;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+            border-left: 4px solid #ff4444;
+        }
+        
+        .suspicious-item.medium {
+            border-left-color: #ff9800;
+        }
+        
+        .suspicious-item.low {
+            border-left-color: #4caf50;
+        }
+        
+        .suspicious-text {
+            font-style: italic;
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 12px;
+        }
+        
+        .suspicious-reason {
+            font-size: 12px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .source-link {
+            display: block;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #667eea;
+            font-size: 12px;
+            transition: background 0.3s;
+        }
+        
+        .source-link:hover {
+            background: #e8eaf6;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tab-btn {
+            flex: 1;
+            padding: 8px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .feedback-section {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff3cd;
+            border-radius: 8px;
+            border: 2px solid #ffc107;
+        }
+        
+        .feedback-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .feedback-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .feedback-btn {
+            flex: 1;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .feedback-btn.correct {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .feedback-btn.incorrect {
+            background: #f44336;
+            color: white;
+        }
+        
+        .feedback-btn.partial {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .feedback-btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+        
+        .feedback-slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        .feedback-value {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #667eea;
+            margin: 10px 0;
+        }
+        
+        .rl-info {
+            background: #e3f2fd;
+            padding: 10px;
+            border-radius: 6px;
+            margin-top: 15px;
+            font-size: 11px;
+            color: #1976d2;
+        }
+        
+        .rl-suggestion {
+            background: #f3e5f5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid #9c27b0;
+        }
+        
+        .rl-suggestion-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #9c27b0;
+            margin-bottom: 8px;
+        }
+        
+        .rl-suggestion-content {
+            font-size: 12px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🤖 Agentic AI Detector</h1>
+            <p>Advanced Misinformation Detection with Web Research</p>
+        </div>
+        
+        <!-- Search Section -->
+        <div class="search-section">
+            <label class="search-label">🔍 Analyze Text or URL</label>
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-bar" 
+                placeholder="Paste article text or enter URL..."
+            >
+            
+            <div class="button-group">
+                <button id="analyzeBtn" class="btn btn-primary">
+                    🔬 Analyze
+                </button>
+                <button id="scanPageBtn" class="btn btn-secondary">
+                    📄 Scan This Page
+                </button>
+            </div>
+            
+            <div class="button-group" style="margin-top: 10px;">
+                <button id="highlightBtn" class="btn btn-warning">
+                    🎨 Highlight Suspicious
+                </button>
+                <button id="clearBtn" class="btn" style="background: #757575; color: white;">
+                    ❌ Clear Highlights
+                </button>
+            </div>
+        </div>
+        
+        <!-- Results Section -->
+        <div id="resultsSection" class="results-section">
+            <div class="no-results">
+                <h3>👋 Welcome!</h3>
+                <p style="margin-top: 10px; font-size: 13px;">
+                    • Paste text or URL above to analyze<br>
+                    • Click "Scan This Page" for auto-analysis<br>
+                    • AI will research and fact-check for you
+                </p>
+            </div>
+        </div>
+        
+        <!-- Feedback Section (hidden by default) -->
+        <div id="feedbackSection" class="feedback-section" style="display: none;">
+            <div class="feedback-title">🤖 Help AI Learn - Was this analysis accurate?</div>
+            
+            <div class="feedback-buttons">
+                <button class="feedback-btn correct" data-feedback="correct">
+                    ✅ Correct
+                </button>
+                <button class="feedback-btn partial" data-feedback="partially_correct">
+                    ⚠️ Partial
+                </button>
+                <button class="feedback-btn incorrect" data-feedback="incorrect">
+                    ❌ Wrong
+                </button>
+            </div>
+            
+            <div id="feedbackSlider" style="display: none;">
+                <label style="font-size: 11px; color: #856404;">What should the percentage be?</label>
+                <input type="range" class="feedback-slider" id="actualPercentage" min="0" max="100" value="50">
+                <div class="feedback-value"><span id="actualPercentageValue">50</span>%</div>
+            </div>
+            
+            <div class="rl-info" id="rlInfo" style="display: none;">
+                ✨ Thank you! The AI will learn from your feedback.
+            </div>
+        </div>
+    </div>
+    
+    <script src="popup.js"></script>
+</body>
+</html>

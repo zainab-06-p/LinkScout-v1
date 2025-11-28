@@ -1,0 +1,27 @@
+# 🤖 AGENTIC AI MISINFORMATION DETECTION SYSTEM
+# Python dependencies - Install with: pip install -r requirements.txt
+
+# ============= CORE WEB FRAMEWORK =============
+flask==3.0.0
+flask-cors==4.0.0
+requests==2.31.0
+
+# ============= WEB SCRAPING =============
+beautifulsoup4==4.12.2
+lxml==5.0.0
+
+# ============= UTILITIES =============
+python-dotenv==1.0.0
+
+# ============= IMAGE PROCESSING (for icons) =============
+pillow==10.1.0
+
+# ============= OPTIONAL: AI MODELS (Not required for agentic AI) =============
+# Uncomment if you want to use local AI models as backup
+# transformers==4.36.2
+# torch==2.1.2
+
+# ============= AGENTIC AI NOTE =============
+# This system uses FREE Groq API (llama-3.1-70b-versatile)
+# Get your FREE API key at: https://console.groq.com
+# No local AI models needed - everything runs through API!

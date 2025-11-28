@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extension Connection Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f0f4f8;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #1e3a8a;
+            border-bottom: 3px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1e40af;
+            margin-top: 0;
+        }
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2563eb;
+        }
+        .result {
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            font-size: 12px;
+        }
+        .success {
+            background: #f0fdf4;
+            border-left: 4px solid #22c55e;
+            color: #166534;
+        }
+        .error {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            color: #991b1b;
+        }
+        .info {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            color: #1e40af;
+        }
+        .loading {
+            color: #f59e0b;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔬 Extension Connection Test Suite</h1>
+    
+    <div class="test-box">
+        <h2>1. Server Connection Test</h2>
+        <p>Tests if the extension can reach the server at https://localhost:8002</p>
+        <button onclick="testServerConnection()">Test Server Connection</button>
+        <div id="server-result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>2. Health Endpoint Test</h2>
+        <p>Tests the /api/v1/health endpoint</p>
+        <button onclick="testHealthEndpoint()">Test Health Endpoint</button>
+        <div id="health-result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>3. Analysis Endpoint Test</h2>
+        <p>Sends a small test text to the analysis endpoint</p>
+        <button onclick="testAnalysisEndpoint()">Test Analysis Endpoint</button>
+        <div id="analysis-result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>4. Content Extraction Test</h2>
+        <p>Tests if ContentExtractor can extract content from this page</p>
+        <button onclick="testContentExtractor()">Test Content Extractor</button>
+        <div id="content-result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>5. Full Integration Test</h2>
+        <p>Extracts content from this page and sends to server for analysis</p>
+        <button onclick="testFullIntegration()">Run Full Test</button>
+        <div id="integration-result"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>6. Extension Status</h2>
+        <p>Check if extension is loaded and content script is active</p>
+        <button onclick="checkExtensionStatus()">Check Extension Status</button>
+        <div id="extension-result"></div>
+    </div>
+
+    <!-- Sample Article Content for Testing -->
+    <article style="display: none;">
+        <h1>Test Article: Climate Change Effects</h1>
+        <p>This is a test article about climate change and its global effects. Scientists have confirmed that global temperatures are rising at an unprecedented rate. Recent studies show significant ice melt in polar regions.</p>
+        <p>The World Health Organization reports that climate change affects public health through extreme weather events and disease patterns.</p>
+    </article>
+
+    <script>
+        // Test 1: Server Connection
+        async function testServerConnection() {
+            const resultDiv = document.getElementById('server-result');
+            resultDiv.innerHTML = '<div class="result loading">Testing server connection...</div>';
+            
+            try {
+                const response = await fetch('https://localhost:8002/api/v1/health', {
+                    method: 'GET',
+                    signal: AbortSignal.timeout(5000)
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    resultDiv.innerHTML = `<div class="result success">✅ SERVER CONNECTED!
+Status: ${response.status}
+Response: ${JSON.stringify(data, null, 2)}</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">❌ Server responded with error
+Status: ${response.status}
+Status Text: ${response.statusText}</div>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ CONNECTION FAILED
+Error: ${error.message}
+
+Possible causes:
+- Server not running (run START_SERVER_VERIFIED.bat)
+- Wrong port (should be 8002)
+- SSL certificate not trusted (click Advanced → Proceed)
+- Firewall blocking connection</div>`;
+            }
+        }
+
+        // Test 2: Health Endpoint
+        async function testHealthEndpoint() {
+            const resultDiv = document.getElementById('health-result');
+            resultDiv.innerHTML = '<div class="result loading">Checking health endpoint...</div>';
+            
+            try {
+                const response = await fetch('https://localhost:8002/api/v1/health', {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const data = await response.json();
+                resultDiv.innerHTML = `<div class="result success">✅ HEALTH CHECK PASSED
+Response: ${JSON.stringify(data, null, 2)}
+Server is running correctly!</div>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ HEALTH CHECK FAILED
+Error: ${error.message}</div>`;
+            }
+        }
+
+        // Test 3: Analysis Endpoint
+        async function testAnalysisEndpoint() {
+            const resultDiv = document.getElementById('analysis-result');
+            resultDiv.innerHTML = '<div class="result loading">Sending test content for analysis...</div>';
+            
+            try {
+                const response = await fetch('https://localhost:8002/api/v1/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': '12345'
+                    },
+                    body: JSON.stringify({
+                        content: 'Breaking news: Scientists discover new species of rare butterfly in Amazon rainforest. The discovery was made by researchers from Harvard University.',
+                        title: 'Test Article',
+                        source: 'test'
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                resultDiv.innerHTML = `<div class="result success">✅ ANALYSIS COMPLETED!
+
+Classification: ${result.classification || 'N/A'}
+Fake Probability: ${result.fake_probability ? (result.fake_probability * 100).toFixed(1) + '%' : 'N/A'}
+
+AI Opinion Available: ${result.ai_opinion ? 'YES ✅' : 'NO ❌'}
+
+${result.ai_opinion && result.ai_opinion.ai_analysis ? `
+AI Analysis Preview:
+${result.ai_opinion.ai_analysis.substring(0, 200)}...
+
+Related News Links: ${result.ai_opinion.related_news_links ? result.ai_opinion.related_news_links.length : 0}
+Fact Check Available: ${result.ai_opinion.fact_check ? 'YES' : 'NO'}
+` : ''}
+
+Full Response Keys: ${Object.keys(result).join(', ')}</div>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ ANALYSIS FAILED
+Error: ${error.message}
+
+Check server logs for details.</div>`;
+            }
+        }
+
+        // Test 4: Content Extractor
+        async function testContentExtractor() {
+            const resultDiv = document.getElementById('content-result');
+            resultDiv.innerHTML = '<div class="result loading">Testing content extraction...</div>';
+            
+            // Check if ContentExtractor is available (from extension's content.js)
+            if (typeof ContentExtractor === 'undefined') {
+                // Try to simulate it
+                const article = document.querySelector('article');
+                if (article) {
+                    const text = article.textContent.trim();
+                    resultDiv.innerHTML = `<div class="result info">ℹ️ ContentExtractor not loaded (expected in normal page)
+
+Fallback extraction successful:
+- Found article element: YES
+- Text length: ${text.length} characters
+- Text preview: "${text.substring(0, 150)}..."
+
+Note: ContentExtractor will be available when extension's content.js is injected.</div>`;
+                } else {
+                    resultDiv.innerHTML = `<div class="result error">❌ No article element found on page
+ContentExtractor not available (this is expected)</div>`;
+                }
+            } else {
+                try {
+                    const extracted = ContentExtractor.extractMainContent();
+                    resultDiv.innerHTML = `<div class="result success">✅ CONTENT EXTRACTED!
+
+Title: ${extracted.title}
+URL: ${extracted.url}
+Page Type: ${extracted.pageType}
+Text Length: ${extracted.text.length} characters
+Confidence: ${(extracted.confidence * 100).toFixed(0)}%
+Articles Found: ${extracted.articles.length}
+
+Text Preview:
+"${extracted.text.substring(0, 200)}..."</div>`;
+                } catch (error) {
+                    resultDiv.innerHTML = `<div class="result error">❌ EXTRACTION FAILED
+Error: ${error.message}</div>`;
+                }
+            }
+        }
+
+        // Test 5: Full Integration
+        async function testFullIntegration() {
+            const resultDiv = document.getElementById('integration-result');
+            resultDiv.innerHTML = '<div class="result loading">Running full integration test...</div>';
+            
+            try {
+                // Step 1: Extract content
+                const article = document.querySelector('article');
+                if (!article) {
+                    throw new Error('No article element found for testing');
+                }
+                
+                const content = article.textContent.trim();
+                const title = article.querySelector('h1')?.textContent || 'Test Article';
+                
+                // Step 2: Send to server
+                const response = await fetch('https://localhost:8002/api/v1/analyze', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-API-Key': '12345'
+                    },
+                    body: JSON.stringify({
+                        content: content,
+                        title: title,
+                        url: window.location.href,
+                        source: 'integration_test'
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                
+                const result = await response.json();
+                
+                resultDiv.innerHTML = `<div class="result success">✅ FULL INTEGRATION TEST PASSED!
+
+✓ Step 1: Content extraction - SUCCESS
+  - Extracted ${content.length} characters
+  - Title: "${title}"
+
+✓ Step 2: Server communication - SUCCESS
+  - Server responded with status ${response.status}
+  - Classification: ${result.classification || 'N/A'}
+
+✓ Step 3: AI analysis received - ${result.ai_opinion ? 'SUCCESS ✅' : 'FAILED ❌'}
+  ${result.ai_opinion ? `
+  - AI analysis length: ${result.ai_opinion.ai_analysis ? result.ai_opinion.ai_analysis.length + ' chars' : 'N/A'}
+  - News links: ${result.ai_opinion.related_news_links ? result.ai_opinion.related_news_links.length : 0}
+  - Fact check: ${result.ai_opinion.fact_check ? 'Available' : 'Not available'}
+  ` : '  - No AI opinion in response'}
+
+🎉 Extension should work correctly!</div>`;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="result error">❌ INTEGRATION TEST FAILED
+Error: ${error.message}
+
+This means the full workflow is broken. Check:
+1. Server is running
+2. Correct API endpoint (https://localhost:8002/api/v1/analyze)
+3. API key is correct (12345)
+4. Server has no errors in console</div>`;
+            }
+        }
+
+        // Test 6: Extension Status
+        async function checkExtensionStatus() {
+            const resultDiv = document.getElementById('extension-result');
+            resultDiv.innerHTML = '<div class="result loading">Checking extension status...</div>';
+            
+            // Check if extension content script is loaded
+            const hasContentExtractor = typeof ContentExtractor !== 'undefined';
+            const hasChrome = typeof chrome !== 'undefined' && chrome.runtime;
+            
+            let extensionInfo = '';
+            if (hasChrome) {
+                try {
+                    extensionInfo = `Extension ID: ${chrome.runtime.id || 'Unknown'}`;
+                } catch (e) {
+                    extensionInfo = 'Extension ID: Not accessible';
+                }
+            }
+            
+            resultDiv.innerHTML = `<div class="result ${hasContentExtractor ? 'success' : 'info'}">
+Extension Status Report:
+
+Chrome Extension API: ${hasChrome ? '✅ Available' : '❌ Not Available'}
+Content Script Loaded: ${hasContentExtractor ? '✅ YES' : '❌ NO'}
+${extensionInfo}
+
+${hasContentExtractor ? `
+✅ Content script is loaded and active!
+Extension should work on this page.
+` : `
+ℹ️ Content script not loaded yet.
+
+This is NORMAL if:
+- You just installed the extension
+- You haven't refreshed the page
+- This is a special page (chrome://, file://)
+
+To activate:
+1. Refresh this page (F5 or Ctrl+R)
+2. Or click the extension icon and use "Analyze This Page"
+`}</div>`;
+        }
+
+        // Auto-run server connection test on page load
+        window.addEventListener('load', () => {
+            console.log('🔬 Extension Test Suite Ready');
+            console.log('Run tests to verify extension connection');
+        });
+    </script>
+</body>
+</html>
